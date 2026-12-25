@@ -1,0 +1,16 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - run: /usr/bin/python3 -m unittest discover -s tests -v
+      - run: ./build.sh
+      - run: ./build.sh --devtools
+      - run: '"build-devtools/Menu Bar for Sonos.app/Contents/MacOS/MenuBarForSonos" --enginetest'
